@@ -79,21 +79,25 @@
     pctAlimentacao: 0.45,      // fatia do fundo que vai para comida
     distribuicoesPorMes: 8,    // quarta e sábado
     simbolo: { BRL: 'R$', USD: 'US$', EUR: '€' },
-    paraReal: { BRL: 1, USD: 5, EUR: 6 }, // câmbio fixo de referência
+    paraReal: { BRL: 1, USD: 6, EUR: 6.5 }, // câmbio fixo de referência
     valores: {
-      BRL: { mensal: [20, 40, 60, 100, 200, 500, 1000], unica: [20, 40, 60, 100, 200, 500, 1000] },
-      USD: { mensal: [10, 20, 50, 100], unica: [10, 20, 50, 100] },
-      EUR: { mensal: [10, 20, 50, 100], unica: [10, 20, 50, 100] }
+      BRL: [20, 40, 60, 100, 200, 500, 1000],
+      USD: [10, 20, 50, 100],
+      EUR: [10, 20, 50, 100]
     }
   };
   let moeda = 'BRL', freq = 'mensal', valor = 100;
   const $ = id => document.getElementById(id);
   const est = $('estimativa'), outro = $('outro-valor'), caixa = $('valores'), cambio = $('cambio');
   const btn = $('btn-mantenedor'), zap = $('link-zap'), dlg = $('dlg-doacao');
+  const resumoMantenedor = $('resumo-mantenedor');
   const opAsaas = $('op-asaas'), opPaypal = $('op-paypal');
   if (!caixa || !est) return;
   const L = () => window.JPR_I18N.d();
-  const fmtM = (m, v) => CFG.simbolo[m] + ' ' + v.toLocaleString(L().moeda);
+  const fmtM = (m, v) => CFG.simbolo[m] + ' ' + v.toLocaleString(L().moeda, {
+    minimumFractionDigits: Number.isInteger(v) ? 0 : 2,
+    maximumFractionDigits: 2
+  });
   const fmt = v => fmtM(moeda, v);
   const emReais = v => v * CFG.paraReal[moeda];
   const refeicoes = v => Math.floor(emReais(v) * CFG.pctAlimentacao / CFG.custoRefeicao);
@@ -118,16 +122,16 @@
   }
 
   function padrao() {
-    const lista = CFG.valores[moeda][freq];
-    valor = moeda === 'BRL' && lista.includes(100) ? 100 : lista[freq === 'mensal' && lista.length > 1 ? 1 : 0];
+    valor = moeda === 'BRL' ? 100 : 20;
     if (outro) outro.value = '';
     desenhar(); atualizar();
   }
   function desenhar() {
     const marcado = !(outro && outro.value);
-    caixa.innerHTML = CFG.valores[moeda][freq].map(v =>
-      '<button type="button" class="btn valor' + (marcado && v === valor ? ' ativo' : '') + '" data-valor="' + v + '" style="padding: 12px 0; border-radius: 12px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">' + fmt(v) + '</button>'
-    ).join('');
+    caixa.innerHTML = CFG.valores[moeda].map(v => {
+      const ativo = marcado && v === valor;
+      return '<button type="button" class="btn valor' + (ativo ? ' ativo' : '') + '" data-valor="' + v + '" aria-pressed="' + ativo + '">' + fmt(v) + '<span class="valor-refeicoes">' + L().refeicoes(refeicoes(v)) + '</span></button>';
+    }).join('');
   }
   function atualizar() {
     const l = L();
@@ -141,32 +145,46 @@
     est.classList.add('pulou'); setTimeout(() => est.classList.remove('pulou'), 250);
     if (opAsaas) opAsaas.href = CFG.links.asaas[freq];
     if (opPaypal) opPaypal.href = CFG.links.paypal[freq];
-    const resumo = $('dlg-resumo'); if (resumo) resumo.textContent = l.resumo(freq, fmtComReal(valor));
+    const textoResumo = l.resumo(freq, fmtComReal(valor));
+    const resumo = $('dlg-resumo'); if (resumo) resumo.textContent = textoResumo;
+    if (resumoMantenedor) resumoMantenedor.textContent = textoResumo;
     const aviso = $('dlg-aviso'); if (aviso) aviso.textContent = l.aviso(fmtComReal(valor));
     if (zap) zap.href = 'https://wa.me/5561996545717?text=' + encodeURIComponent(l.zap(freq, fmtComReal(valor)));
   }
 
   document.querySelectorAll('[data-moeda]').forEach(b => b.addEventListener('click', () => {
     moeda = b.dataset.moeda;
-    document.querySelectorAll('[data-moeda]').forEach(x => x.classList.toggle('ativo', x === b));
+    document.querySelectorAll('[data-moeda]').forEach(x => {
+      x.classList.toggle('ativo', x === b);
+      x.setAttribute('aria-pressed', x === b);
+    });
     padrao();
   }));
   document.querySelectorAll('[data-freq]').forEach(b => b.addEventListener('click', () => {
     freq = b.dataset.freq;
-    document.querySelectorAll('[data-freq]').forEach(x => x.classList.toggle('ativo', x === b));
-    padrao();
+    document.querySelectorAll('[data-freq]').forEach(x => {
+      x.classList.toggle('ativo', x === b);
+      x.setAttribute('aria-pressed', x === b);
+    });
+    atualizar();
   }));
   caixa.addEventListener('click', e => {
     const b = e.target.closest('[data-valor]'); if (!b) return;
     valor = +b.dataset.valor; if (outro) outro.value = '';
-    caixa.querySelectorAll('.valor').forEach(x => x.classList.toggle('ativo', x === b));
+    caixa.querySelectorAll('.valor').forEach(x => {
+      x.classList.toggle('ativo', x === b);
+      x.setAttribute('aria-pressed', x === b);
+    });
     atualizar();
   });
   if (outro) outro.addEventListener('input', () => {
     const n = parseInt(outro.value.replace(/\D/g, ''), 10);
     if (n > 0) {
       valor = n;
-      caixa.querySelectorAll('.valor').forEach(x => x.classList.remove('ativo'));
+      caixa.querySelectorAll('.valor').forEach(x => {
+        x.classList.remove('ativo');
+        x.setAttribute('aria-pressed', 'false');
+      });
       atualizar();
     } else if (!outro.value) padrao();
   });
@@ -198,10 +216,10 @@
   alvos.forEach(el => obs.observe(el));
 })();
 
-// ---- Celular: botão fixo de doação some no topo da página, no formulário e no rodapé ----
+// ---- Celular: botão fixo de doação some no topo, no simulador, no CTA e no rodapé ----
 (function () {
   const cta = document.querySelector('.cta-fixo');
-  const alvos = [document.getElementById('inicio'), document.getElementById('mantenedor'), document.getElementById('contato')].filter(Boolean);
+  const alvos = [document.getElementById('inicio'), document.getElementById('mantenedor'), document.getElementById('seja-mantenedor'), document.getElementById('contato')].filter(Boolean);
   if (!cta || !alvos.length || !('IntersectionObserver' in window)) return;
   const visiveis = new Set();
   const obs = new IntersectionObserver(ents => {

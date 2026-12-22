@@ -8,7 +8,7 @@
 <link rel="icon" type="image/webp" href="img/icon.webp">
 <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=6">
 <!-- Consentimento (LGPD): medição e anúncios começam desligados até a pessoa aceitar no aviso -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var jprC=null;try{jprC=localStorage.getItem('jpr-consentimento');}catch(e){}gtag('consent','default',{ad_storage:jprC==='sim'?'granted':'denied',ad_user_data:jprC==='sim'?'granted':'denied',ad_personalization:jprC==='sim'?'granted':'denied',analytics_storage:jprC==='sim'?'granted':'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
 <!-- Google Tag Manager (mesmo contêiner do site atual) -->
@@ -309,63 +309,76 @@ html.leve #reels .ep img{transition:none}html.leve #reels .ep:hover img{transfor
 </section>
 
 <div class="faixa-africa" aria-hidden="true"></div>
-<!-- SEJA MANTENEDOR -->
-<section class="cv" id="mantenedor">
-<div style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 18px">
-<h2 class="reveal" style="margin: 0; font-size: 52px; line-height: 1.05; font-weight: 700">Seja parte do que Deus está fazendo nas nações</h2>
-<h3 class="mensal-titulo">Por que doar todo mês?</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5C57">Uma obra missionária precisa de constância. Como <strong>mantenedor</strong>, você dá à missão segurança para planejar, construir e permanecer, sustentando os missionários, as obras em andamento e as comunidades já alcançadas.</p>
-<p class="atencao"><strong>Atenção:</strong> o período de doações do projeto é de <strong>12 meses, de forma recorrente.</strong></p>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5C57">Tudo entra num fundo único, aplicado onde cada mês mais precisa:</p>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px">
-<div style="display: flex; height: 22px; border-radius: 999px; overflow: hidden" role="img" aria-label="45% alimentação, 25% construção, 10% água e infraestrutura, 20% logística"><div style="width: 45%; background: #E9A944"></div><div style="width: 25%; background: #387C72"></div><div style="width: 10%; background: #D85A42"></div><div style="width: 20%; background: #203A35"></div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; font-weight: 600">
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #E9A944"></span>45% alimentação</span>
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #387C72"></span>25% construção</span>
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #D85A42"></span>10% água</span>
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #203A35"></span>20% logística</span>
-</div>
-</div>
-</div>
-<div class="doacao" style="flex: 0 1 440px; margin-left: auto; background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(32,58,53,.10)">
-<style>
-#mantenedor .seg{display:grid;gap:6px;background:#EFEBDD;padding:6px;border-radius:999px}
-#mantenedor .seg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-#mantenedor .seg-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-#mantenedor .seg .freq{min-height:44px}
-#mantenedor .cambio{margin:-6px 0 0;font-size:13px;color:#4A5C57}
-#mantenedor .seguro{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;color:#4A5C57}
-#mantenedor .seguro svg{flex:none;margin-top:2px}
-#mantenedor .alt-zap{font-size:14px;text-align:center;color:#2E6B61;font-weight:700}
-#estimativa{display:inline}
-</style>
-<div class="seg seg-3" role="group" aria-label="Escolher moeda">
-<button type="button" class="freq ativo" data-moeda="BRL" style="border: 0; border-radius: 999px; padding: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">R$ BRL</button>
-<button type="button" class="freq" data-moeda="USD" style="border: 0; border-radius: 999px; padding: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">US$ USD</button>
-<button type="button" class="freq" data-moeda="EUR" style="border: 0; border-radius: 999px; padding: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">€ EUR</button>
-</div>
-<div class="seg seg-2" role="group" aria-label="Tipo de contribuição">
-<button type="button" class="freq ativo" data-freq="mensal" style="border: 0; border-radius: 999px; padding: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Mensal</button>
-<button type="button" class="freq" data-freq="unica" style="border: 0; border-radius: 999px; padding: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Única</button>
-</div>
+<!-- SIMULADOR DE REFEIÇÕES -->
+<section class="cv" id="mantenedor" aria-labelledby="simulador-titulo">
+<div class="contribuicao-wrap">
+<div class="contribuicao-card simulador-card">
+<div class="simulador-cabecalho">
+<p class="contribuicao-tag">Simulador de refeições</p>
+<h2 class="reveal" id="simulador-titulo">Veja quantas refeições o seu apoio pode oferecer</h2>
 <p class="semente">Cada valor é uma semente. Escolha aquele que está no seu coração.</p>
-<style>#valores .valor:last-child:nth-child(odd){grid-column:1/-1}</style>
-<div id="valores" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<button type="button" class="btn valor" data-valor="20" style="padding: 12px 0; border-radius: 12px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">R$ 20</button>
-<button type="button" class="btn valor" data-valor="40" style="padding: 12px 0; border-radius: 12px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">R$ 40</button>
-<button type="button" class="btn valor" data-valor="60" style="padding: 12px 0; border-radius: 12px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">R$ 60</button>
-<button type="button" class="btn valor ativo" data-valor="100" style="padding: 12px 0; border-radius: 12px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">R$ 100</button>
-<button type="button" class="btn valor" data-valor="200" style="padding: 12px 0; border-radius: 12px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">R$ 200</button>
-<button type="button" class="btn valor" data-valor="500" style="padding: 12px 0; border-radius: 12px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">R$ 500</button>
-<button type="button" class="btn valor" data-valor="1000" style="padding: 12px 0; border-radius: 12px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">R$ 1.000</button>
 </div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Outro valor<input type="text" inputmode="numeric" id="outro-valor" placeholder="R$ 0" style="padding: 11px 14px; border: 2px solid #D9D3BE; border-radius: 12px; font-family: inherit; font-size: 16px; background: #FFFFFF; color: #203A35"></label>
-<p style="margin: 0; padding: 10px 14px; background: #EFEBDD; border-radius: 12px; font-size: 15px"><span id="estimativa">R$ 100 por mês ≈ <strong>18 refeições</strong> · alimenta 2 crianças o mês todo</span></p>
-<p class="cambio" id="cambio" hidden>Câmbio de referência: US$ 1 = R$ 5 · € 1 = R$ 6</p>
-<button type="button" class="btn" id="btn-mantenedor" style="border: 0; cursor: pointer; font-family: inherit; text-align: center; background: var(--amarelo); color: #203A35; padding: 15px; border-radius: 999px; font-weight: 700; font-size: 16px">Quero ser mantenedor</button>
+<div class="contribuicao-grupo">
+<p class="contribuicao-label" id="moeda-label">Escolher moeda</p>
+<div class="seg seg-3" role="group" aria-labelledby="moeda-label">
+<button type="button" class="freq ativo" data-moeda="BRL" aria-pressed="true">R$ BRL</button>
+<button type="button" class="freq" data-moeda="USD" aria-pressed="false">US$ USD</button>
+<button type="button" class="freq" data-moeda="EUR" aria-pressed="false">€ EUR</button>
+</div>
+</div>
+<div class="contribuicao-grupo">
+<p class="contribuicao-label" id="valor-label">Escolher valor</p>
+<div id="valores" role="group" aria-labelledby="valor-label">
+<button type="button" class="btn valor" data-valor="20" aria-pressed="false">R$ 20<span class="valor-refeicoes">3 refeições</span></button>
+<button type="button" class="btn valor" data-valor="40" aria-pressed="false">R$ 40<span class="valor-refeicoes">7 refeições</span></button>
+<button type="button" class="btn valor" data-valor="60" aria-pressed="false">R$ 60<span class="valor-refeicoes">10 refeições</span></button>
+<button type="button" class="btn valor ativo" data-valor="100" aria-pressed="true">R$ 100<span class="valor-refeicoes">18 refeições</span></button>
+<button type="button" class="btn valor" data-valor="200" aria-pressed="false">R$ 200<span class="valor-refeicoes">36 refeições</span></button>
+<button type="button" class="btn valor" data-valor="500" aria-pressed="false">R$ 500<span class="valor-refeicoes">90 refeições</span></button>
+<button type="button" class="btn valor" data-valor="1000" aria-pressed="false">R$ 1.000<span class="valor-refeicoes">180 refeições</span></button>
+</div>
+<label class="simulador-outro">Outro valor<input type="text" inputmode="numeric" id="outro-valor" placeholder="R$ 0"></label>
+</div>
+<p class="simulador-resultado" aria-live="polite" aria-atomic="true"><span id="estimativa">R$ 100 por mês ≈ <strong>18 refeições</strong> · alimenta 2 crianças o mês todo</span></p>
+<p class="cambio" id="cambio" hidden>Câmbio de referência: US$ 1 = R$ 6 · € 1 = R$ 6,50</p>
+</div>
+</div>
+</section>
+
+<!-- SEJA MANTENEDOR -->
+<section class="cv" id="seja-mantenedor" aria-labelledby="mantenedor-titulo">
+<div class="contribuicao-wrap">
+<div class="contribuicao-card mantenedor-card">
+<div class="mantenedor-cabecalho">
+<p class="contribuicao-tag">Seja mantenedor</p>
+<h2 class="reveal" id="mantenedor-titulo">Seja parte do que Deus está fazendo nas nações</h2>
+</div>
+<h3 class="mensal-titulo">Por que doar todo mês?</h3>
+<p class="mantenedor-texto">Uma obra missionária precisa de constância. Como <strong>mantenedor</strong>, você dá à missão segurança para planejar, construir e permanecer, sustentando os missionários, as obras em andamento e as comunidades já alcançadas.</p>
+<p class="atencao"><strong>Atenção:</strong> o período de doações do projeto é de <strong>12 meses, de forma recorrente.</strong></p>
+<p class="mantenedor-texto">Tudo entra num fundo único, aplicado onde cada mês mais precisa:</p>
+<div class="mantenedor-distribuicao">
+<div class="distribuicao-barra" role="img" aria-label="45% alimentação, 25% construção, 10% água e infraestrutura, 20% logística"><div style="width: 45%; background: var(--amarelo)"></div><div style="width: 25%; background: var(--verde)"></div><div style="width: 10%; background: var(--coral)"></div><div style="width: 20%; background: var(--verde-profundo)"></div></div>
+<div class="distribuicao-legenda">
+<span><span class="distribuicao-ponto" style="background: var(--amarelo)"></span>45% alimentação</span>
+<span><span class="distribuicao-ponto" style="background: var(--verde)"></span>25% construção</span>
+<span><span class="distribuicao-ponto" style="background: var(--coral)"></span>10% água</span>
+<span><span class="distribuicao-ponto" style="background: var(--verde-profundo)"></span>20% logística</span>
+</div>
+</div>
+<div class="mantenedor-acao">
+<div class="contribuicao-grupo">
+<p class="contribuicao-label" id="frequencia-label">Tipo de contribuição</p>
+<div class="seg seg-2" role="group" aria-labelledby="frequencia-label">
+<button type="button" class="freq ativo" data-freq="mensal" aria-pressed="true">Mensal</button>
+<button type="button" class="freq" data-freq="unica" aria-pressed="false">Única</button>
+</div>
+</div>
+<div class="mantenedor-selecao"><p id="resumo-mantenedor">Contribuição mensal de R$ 100</p><a href="#mantenedor">Alterar contribuição</a></div>
+<button type="button" class="btn" id="btn-mantenedor" aria-describedby="resumo-mantenedor">Quero ser mantenedor</button>
 <p class="seguro"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="none" stroke="#2E6B61" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#2E6B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Você conclui o pagamento em ambiente seguro, no Asaas ou no PayPal. Este site não recebe nem armazena dados de cartão ou documento.</span></p>
 <a class="alt-zap" id="link-zap" href="https://wa.me/5561996545717" target="_blank" rel="noopener">Prefere falar com a secretaria? Chamar no WhatsApp</a>
+</div>
 </div>
 </div>
 </section>
@@ -478,7 +491,7 @@ html.leve #reels .ep img{transition:none}html.leve #reels .ep:hover img{transfor
 <p id="dlg-aviso">Na próxima tela, confirme o valor de R$ 100. Este site não recebe dados de cartão nem documento.</p>
 </div>
 </dialog>
-<script src="js/i18n.js"></script>
-<script src="js/main.js"></script>
+<script src="js/i18n.js?v=4"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
