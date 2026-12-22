@@ -103,10 +103,10 @@ to{transform:translateX(-50%)}
 .simulador-cabecalho .semente{font-size:17px;line-height:1.5}
 .contribuicao-grupo{display:flex;flex-direction:column;gap:10px;min-width:0}
 .contribuicao-label{margin:0;font-size:15px;font-weight:600}
-.contribuicao-card .seg{display:grid;gap:6px;background:#EFEBDD;padding:6px;border-radius:999px}
-.contribuicao-card .seg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.contribuicao-card .seg-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.contribuicao-card .freq{min-height:44px;min-width:0;border:0;border-radius:999px;padding:10px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.contribuicao-grupo .seg{display:grid;gap:6px;background:#EFEBDD;padding:6px;border-radius:999px}
+.contribuicao-grupo .seg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.contribuicao-grupo .seg-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.contribuicao-grupo .freq{min-height:44px;min-width:0;border:0;border-radius:999px;padding:10px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
 #valores{display:flex;flex-wrap:wrap;gap:12px}
 #valores .valor{flex:1 1 108px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 8px;border-radius:12px;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer}
 .valor-refeicoes{font-size:13px;font-weight:500;opacity:.85}
@@ -116,33 +116,37 @@ to{transform:translateX(-50%)}
 .simulador-card .cambio{margin:-8px 0 0;padding-left:28px;font-size:13px;color:#4A5C57;text-align:left}
 .mantenedor-cabecalho{display:flex;flex-direction:column;gap:12px}
 .mantenedor-texto{margin:0;font-size:18px;line-height:1.6;color:#4A5C57}
-.mantenedor-distribuicao{display:flex;flex-direction:column;gap:16px}
-.distribuicao-barra{display:flex;height:22px;border-radius:999px;overflow:hidden}
-.distribuicao-legenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;font-size:15px;font-weight:600}
-.distribuicao-legenda>span{display:flex;align-items:center;gap:8px}
-.distribuicao-ponto{flex:none;width:10px;height:10px;border-radius:50%}
+.mantenedor-distribuicao{--cor-alimentacao:#8B679B;display:flex;flex-direction:column;gap:12px}
+#distribuicao-titulo{margin:0;font-size:22px;line-height:1.25}
+.distribuicao-mapa{display:grid;grid-template-columns:minmax(0,135fr) minmax(0,55fr) minmax(0,110fr);grid-template-rows:minmax(0,25fr) minmax(0,30fr);grid-template-areas:"alimentacao construcao construcao" "alimentacao agua logistica";height:clamp(190px,25vw,280px);gap:3px;border-radius:14px;overflow:hidden}
+.distribuicao-area{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:clamp(10px,2vw,24px);color:#FFFFFF;text-align:center;line-height:1.2}
+.distribuicao-area strong{font-size:clamp(24px,3.6vw,44px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.distribuicao-area span{font-size:clamp(14px,1.5vw,19px);font-weight:600;overflow-wrap:anywhere}
+.distribuicao-area.alimentacao{grid-area:alimentacao;background:var(--cor-alimentacao)}
+.distribuicao-area.construcao{grid-area:construcao;background:var(--verde)}
+.distribuicao-area.agua{grid-area:agua;background:var(--coral)}
+.distribuicao-area.logistica{grid-area:logistica;background:var(--verde-profundo)}
 .mantenedor-acao{display:flex;flex-direction:column;gap:14px;margin-top:8px}
-.mantenedor-selecao{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;font-size:15px}
-.mantenedor-selecao p{margin:0;font-size:17px;font-weight:700}
-.mantenedor-selecao a{color:#2E6B61;font-weight:600}
 #btn-mantenedor{width:100%;min-height:56px;border:0;cursor:pointer;font-family:inherit;text-align:center;background:var(--amarelo);color:var(--verde-profundo);padding:15px 24px;border-radius:999px;font-weight:700;font-size:18px}
 .mantenedor-card .seguro{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45;color:#4A5C57}
 .mantenedor-card .seguro svg{flex:none;margin-top:2px}
-.mantenedor-card .alt-zap{font-size:14px;text-align:center;color:#2E6B61;font-weight:700}
 @media (max-width: 720px){
   .contribuicao-wrap{padding:36px 20px}
   .contribuicao-card{padding:24px 20px;gap:18px}
-  .contribuicao-card .freq{padding:10px 6px!important}
+  .contribuicao-grupo .freq{padding:10px 6px!important}
   #valores .valor{flex-basis:calc((100% - 12px)/2)}
   .simulador-resultado{padding:16px;font-size:18px}
   .simulador-card .cambio{padding-left:20px}
   .mantenedor-texto{font-size:17px}
-  .distribuicao-legenda{gap:12px;font-size:14px}
+  #distribuicao-titulo{font-size:20px}
+  .distribuicao-area{padding:clamp(6px,1.5vw,12px)}
+  .distribuicao-area strong{font-size:clamp(22px,5vw,34px)}
+  .distribuicao-area span{font-size:clamp(12px,3.2vw,17px)}
+  .distribuicao-area.agua strong{font-size:clamp(15px,4.3vw,30px)}
 }
 @media (max-width: 359px){
   .contribuicao-wrap{padding-left:12px;padding-right:12px}
   .contribuicao-card{padding-left:16px;padding-right:16px}
-  .distribuicao-legenda{grid-template-columns:1fr}
 }
 
 /* ===== Revelar ao rolar (adicione class="reveal" em qualquer elemento) ===== */
@@ -533,8 +537,6 @@ body.com-aviso .cta-fixo{display:none!important}
 .df-card>div{flex:1 1 300px}
 .df-card strong{font-size:18px;color:#F7F4EA}
 .df-card p{margin:4px 0 0;font-size:15px;line-height:1.55;color:#C9D6D1}
-.mensal-titulo{margin:6px 0 -6px;font-size:22px}
-.atencao{margin:0;padding:12px 16px;border-radius:14px;background:#F9E4DE;color:#5C2A1E;font-size:15px;line-height:1.5}
 .semente{margin:0;font-size:14px;color:#4A5C57}
 .faq-intro{margin:0 0 6px;font-size:15px;line-height:1.6;color:#4A5C57}
 .chamada-final{background:transparent}

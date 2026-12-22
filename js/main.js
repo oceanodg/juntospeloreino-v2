@@ -89,20 +89,16 @@
   let moeda = 'BRL', freq = 'mensal', valor = 100;
   const $ = id => document.getElementById(id);
   const est = $('estimativa'), outro = $('outro-valor'), caixa = $('valores'), cambio = $('cambio');
-  const btn = $('btn-mantenedor'), zap = $('link-zap'), dlg = $('dlg-doacao');
-  const resumoMantenedor = $('resumo-mantenedor');
+  const btn = $('btn-mantenedor'), dlg = $('dlg-doacao');
   const opAsaas = $('op-asaas'), opPaypal = $('op-paypal');
   if (!caixa || !est) return;
   const L = () => window.JPR_I18N.d();
-  const fmtM = (m, v) => CFG.simbolo[m] + ' ' + v.toLocaleString(L().moeda, {
+  const fmt = v => CFG.simbolo[moeda] + ' ' + v.toLocaleString(L().moeda, {
     minimumFractionDigits: Number.isInteger(v) ? 0 : 2,
     maximumFractionDigits: 2
   });
-  const fmt = v => fmtM(moeda, v);
   const emReais = v => v * CFG.paraReal[moeda];
   const refeicoes = v => Math.floor(emReais(v) * CFG.pctAlimentacao / CFG.custoRefeicao);
-  // valor com o equivalente em reais quando a moeda não é o real (o Asaas cobra em R$)
-  const fmtComReal = v => fmt(v) + (moeda === 'BRL' ? '' : ' (≈ ' + fmtM('BRL', emReais(v)) + ')');
 
   // UTMs da visita: guardadas na sessão para irem junto nos eventos de doação
   let utm = {};
@@ -124,7 +120,7 @@
   function padrao() {
     valor = moeda === 'BRL' ? 100 : 20;
     if (outro) outro.value = '';
-    desenhar(); atualizar();
+    desenhar(); atualizarSimulador();
   }
   function desenhar() {
     const marcado = !(outro && outro.value);
@@ -133,23 +129,20 @@
       return '<button type="button" class="btn valor' + (ativo ? ' ativo' : '') + '" data-valor="' + v + '" aria-pressed="' + ativo + '">' + fmt(v) + '<span class="valor-refeicoes">' + L().refeicoes(refeicoes(v)) + '</span></button>';
     }).join('');
   }
-  function atualizar() {
+  function atualizarSimulador() {
     const l = L();
     if (outro) outro.placeholder = CFG.simbolo[moeda] + ' 0';
     if (cambio) cambio.hidden = moeda === 'BRL';
     const ref = refeicoes(valor);
-    est.textContent = fmt(valor) + (freq === 'mensal' ? l.porMes : '') + ' ≈ ';
+    est.textContent = fmt(valor) + ' ≈ ';
     const forte = document.createElement('strong'); forte.textContent = l.refeicoes(ref); est.appendChild(forte);
     const kids = Math.floor(ref / CFG.distribuicoesPorMes);
-    if (freq === 'mensal' && kids >= 1) est.appendChild(document.createTextNode(l.criancas(kids)));
+    if (kids >= 1) est.appendChild(document.createTextNode(l.criancas(kids)));
     est.classList.add('pulou'); setTimeout(() => est.classList.remove('pulou'), 250);
+  }
+  function atualizarLinksDoacao() {
     if (opAsaas) opAsaas.href = CFG.links.asaas[freq];
     if (opPaypal) opPaypal.href = CFG.links.paypal[freq];
-    const textoResumo = l.resumo(freq, fmtComReal(valor));
-    const resumo = $('dlg-resumo'); if (resumo) resumo.textContent = textoResumo;
-    if (resumoMantenedor) resumoMantenedor.textContent = textoResumo;
-    const aviso = $('dlg-aviso'); if (aviso) aviso.textContent = l.aviso(fmtComReal(valor));
-    if (zap) zap.href = 'https://wa.me/5561996545717?text=' + encodeURIComponent(l.zap(freq, fmtComReal(valor)));
   }
 
   document.querySelectorAll('[data-moeda]').forEach(b => b.addEventListener('click', () => {
@@ -166,7 +159,7 @@
       x.classList.toggle('ativo', x === b);
       x.setAttribute('aria-pressed', x === b);
     });
-    atualizar();
+    atualizarLinksDoacao();
   }));
   caixa.addEventListener('click', e => {
     const b = e.target.closest('[data-valor]'); if (!b) return;
@@ -175,7 +168,7 @@
       x.classList.toggle('ativo', x === b);
       x.setAttribute('aria-pressed', x === b);
     });
-    atualizar();
+    atualizarSimulador();
   });
   if (outro) outro.addEventListener('input', () => {
     const n = parseInt(outro.value.replace(/\D/g, ''), 10);
@@ -185,14 +178,13 @@
         x.classList.remove('ativo');
         x.setAttribute('aria-pressed', 'false');
       });
-      atualizar();
+      atualizarSimulador();
     } else if (!outro.value) padrao();
   });
 
   // janela: Possui CPF ou CNPJ? Sim → Asaas | Não → PayPal
   if (btn && dlg) {
     btn.addEventListener('click', () => {
-      atualizar();
       if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
       rastrear('doacao_iniciada');
     });
@@ -202,10 +194,8 @@
     if (opAsaas) opAsaas.addEventListener('click', () => { rastrear('begin_checkout', { doacao_gateway: 'asaas' }); setTimeout(fechar, 300); });
     if (opPaypal) opPaypal.addEventListener('click', () => { rastrear('begin_checkout', { doacao_gateway: 'paypal' }); setTimeout(fechar, 300); });
   }
-  if (zap) zap.addEventListener('click', () => rastrear('doacao_whatsapp'));
-
-  document.addEventListener('idioma', () => { desenhar(); atualizar(); });
-  desenhar(); atualizar();
+  document.addEventListener('idioma', () => { desenhar(); atualizarSimulador(); });
+  desenhar(); atualizarSimulador(); atualizarLinksDoacao();
 })();
 
 // ---- Pausa as animações contínuas (faixa e pontos do mapa) fora da tela ----

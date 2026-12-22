@@ -8,7 +8,7 @@
 <link rel="icon" type="image/webp" href="img/icon.webp">
 <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=16">
 <!-- Consentimento (LGPD): medição e anúncios começam desligados até a pessoa aceitar no aviso -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var jprC=null;try{jprC=localStorage.getItem('jpr-consentimento');}catch(e){}gtag('consent','default',{ad_storage:jprC==='sim'?'granted':'denied',ad_user_data:jprC==='sim'?'granted':'denied',ad_personalization:jprC==='sim'?'granted':'denied',analytics_storage:jprC==='sim'?'granted':'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
 <!-- Google Tag Manager (mesmo contêiner do site atual) -->
@@ -339,7 +339,7 @@ html.leve #reels .ep img{transition:none}html.leve #reels .ep:hover img{transfor
 </div>
 <label class="simulador-outro">Outro valor<input type="text" inputmode="numeric" id="outro-valor" placeholder="R$ 0"></label>
 </div>
-<p class="simulador-resultado" aria-live="polite" aria-atomic="true"><span id="estimativa">R$ 100 por mês ≈ <strong>18 refeições</strong> · alimenta 2 crianças o mês todo</span></p>
+<p class="simulador-resultado" aria-live="polite" aria-atomic="true"><span id="estimativa">R$ 100 ≈ <strong>18 refeições</strong> · alimenta 2 crianças o mês todo</span></p>
 <p class="cambio" id="cambio" hidden>Câmbio de referência: US$ 1 = R$ 6 · € 1 = R$ 6,50</p>
 </div>
 </div>
@@ -353,31 +353,19 @@ html.leve #reels .ep img{transition:none}html.leve #reels .ep:hover img{transfor
 <p class="contribuicao-tag">Seja mantenedor</p>
 <h2 class="reveal" id="mantenedor-titulo">Seja parte do que Deus está fazendo nas nações</h2>
 </div>
-<h3 class="mensal-titulo">Por que doar todo mês?</h3>
-<p class="mantenedor-texto">Uma obra missionária precisa de constância. Como <strong>mantenedor</strong>, você dá à missão segurança para planejar, construir e permanecer, sustentando os missionários, as obras em andamento e as comunidades já alcançadas.</p>
-<p class="atencao"><strong>Atenção:</strong> o período de doações do projeto é de <strong>12 meses, de forma recorrente.</strong></p>
-<p class="mantenedor-texto">Tudo entra num fundo único, aplicado onde cada mês mais precisa:</p>
+<p class="mantenedor-texto">Sua contribuição entra no caixa do projeto e é aplicada onde o mês exige: comida, obra, água, operação. É isso que permite planejar em vez de improvisar.</p>
 <div class="mantenedor-distribuicao">
-<div class="distribuicao-barra" role="img" aria-label="45% alimentação, 25% construção, 10% água e infraestrutura, 20% logística"><div style="width: 45%; background: var(--amarelo)"></div><div style="width: 25%; background: var(--verde)"></div><div style="width: 10%; background: var(--coral)"></div><div style="width: 20%; background: var(--verde-profundo)"></div></div>
-<div class="distribuicao-legenda">
-<span><span class="distribuicao-ponto" style="background: var(--amarelo)"></span>45% alimentação</span>
-<span><span class="distribuicao-ponto" style="background: var(--verde)"></span>25% construção</span>
-<span><span class="distribuicao-ponto" style="background: var(--coral)"></span>10% água</span>
-<span><span class="distribuicao-ponto" style="background: var(--verde-profundo)"></span>20% logística</span>
+<h3 id="distribuicao-titulo">Como sua contribuição é aplicada</h3>
+<div class="distribuicao-mapa" role="group" aria-labelledby="distribuicao-titulo">
+<div class="distribuicao-area alimentacao"><strong>45%</strong><span>alimentação</span></div>
+<div class="distribuicao-area construcao"><strong>25%</strong><span>construção</span></div>
+<div class="distribuicao-area agua"><strong>10%</strong><span>água</span></div>
+<div class="distribuicao-area logistica"><strong>20%</strong><span>logística</span></div>
 </div>
 </div>
 <div class="mantenedor-acao">
-<div class="contribuicao-grupo">
-<p class="contribuicao-label" id="frequencia-label">Tipo de contribuição</p>
-<div class="seg seg-2" role="group" aria-labelledby="frequencia-label">
-<button type="button" class="freq ativo" data-freq="mensal" aria-pressed="true">Mensal</button>
-<button type="button" class="freq" data-freq="unica" aria-pressed="false">Única</button>
-</div>
-</div>
-<div class="mantenedor-selecao"><p id="resumo-mantenedor">Contribuição mensal de R$ 100</p><a href="#mantenedor">Alterar contribuição</a></div>
-<button type="button" class="btn" id="btn-mantenedor" aria-describedby="resumo-mantenedor">Quero ser mantenedor</button>
+<button type="button" class="btn" id="btn-mantenedor">Quero ser mantenedor</button>
 <p class="seguro"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="none" stroke="#2E6B61" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#2E6B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Você conclui o pagamento em ambiente seguro, no Asaas ou no PayPal. Este site não recebe nem armazena dados de cartão ou documento.</span></p>
-<a class="alt-zap" id="link-zap" href="https://wa.me/5561996545717" target="_blank" rel="noopener">Prefere falar com a secretaria? Chamar no WhatsApp</a>
 </div>
 </div>
 </div>
@@ -467,31 +455,35 @@ html.leve #reels .ep img{transition:none}html.leve #reels .ep:hover img{transfor
 .dlg{font-family:'DM Sans',system-ui,sans-serif;border:0;border-radius:24px;padding:0;max-width:430px;width:calc(100% - 32px);color:#203A35;background:#FFFFFF;box-shadow:0 30px 80px rgba(0,0,0,.28)}
 .dlg::backdrop{background:rgba(32,58,53,.6)}
 .dlg-corpo{padding:28px;display:flex;flex-direction:column;gap:16px}
-.dlg h3{margin:0;padding-right:48px;font-size:26px;line-height:1.15}
+.dlg h3{margin:0;font-size:26px;line-height:1.15}
 .dlg p{margin:0;font-size:15px;line-height:1.55;color:#4A5C57}
-.dlg .resumo{background:#F7F4EA;border-radius:14px;padding:12px 14px;color:#203A35;font-weight:700}
+.dlg .contribuicao-label{padding-right:48px;font-size:20px;font-weight:700;line-height:1.3;color:#203A35}
 .dlg .opcoes{display:grid;gap:10px}
 .dlg .op{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:2px solid #D9D3BE;border-radius:16px;padding:14px 18px;color:#203A35;background:#FFFFFF;transition:border-color .15s,background .15s}
 .dlg .op:hover,.dlg .op:focus-visible{border-color:#203A35;background:#F7F4EA;outline:none}
 .dlg .op strong{font-size:17px}
 .dlg .op span{font-size:14px;color:#4A5C57}
-.dlg .op.sim{background:var(--amarelo);border-color:var(--amarelo)}
-.dlg .op.sim span{color:#2F4A44}
 .dlg .fechar{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#EFEBDD;color:#203A35;font-size:24px;line-height:1;cursor:pointer;font-family:inherit}
 </style>
 <dialog class="dlg" id="dlg-doacao" aria-labelledby="dlg-titulo">
 <button type="button" class="fechar" data-fechar aria-label="Fechar">×</button>
 <div class="dlg-corpo">
+<div class="contribuicao-grupo">
+<p class="contribuicao-label" id="frequencia-label">Tipo de Contribuição</p>
+<div class="seg seg-2" role="group" aria-labelledby="frequencia-label">
+<button type="button" class="freq ativo" data-freq="mensal" aria-pressed="true">Mensal</button>
+<button type="button" class="freq" data-freq="unica" aria-pressed="false">Única</button>
+</div>
+</div>
 <h3 id="dlg-titulo">Possui CPF ou CNPJ?</h3>
-<p class="resumo" id="dlg-resumo">Contribuição mensal de R$ 100</p>
 <div class="opcoes">
-<a class="op sim" id="op-asaas" href="https://www.asaas.com/c/2y8v2shhx2w9zdjn" target="_blank" rel="noopener"><strong>Sim, tenho CPF ou CNPJ</strong><span>Pix, boleto ou cartão pelo Asaas</span></a>
+<a class="op" id="op-asaas" href="https://www.asaas.com/c/2y8v2shhx2w9zdjn" target="_blank" rel="noopener"><strong>Sim, tenho CPF ou CNPJ</strong><span>Pix, boleto ou cartão pelo Asaas</span></a>
 <a class="op" id="op-paypal" href="https://www.paypal.com/donate/?hosted_button_id=TLU7V2566DNZN" target="_blank" rel="noopener"><strong>Não, estou fora do Brasil</strong><span>Cartão internacional pelo PayPal</span></a>
 </div>
-<p id="dlg-aviso">Na próxima tela, confirme o valor de R$ 100. Este site não recebe dados de cartão nem documento.</p>
+<p>Este site não recebe dados de cartão nem documento.</p>
 </div>
 </dialog>
-<script src="js/i18n.js?v=4"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/i18n.js?v=9"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>
