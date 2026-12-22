@@ -225,6 +225,92 @@
   desenhar(); atualizarSimulador(); atualizarLinksDoacao();
 })();
 
+// ---- Divulgação pelo Instagram: link personalizado com UTMs ----
+(function () {
+  const form = document.getElementById('divulgue-form');
+  if (!form) return;
+  const perfil = document.getElementById('divulgue-perfil');
+  const resultado = document.getElementById('divulgue-resultado');
+  const link = document.getElementById('divulgue-link');
+  const copiar = document.getElementById('divulgue-copiar');
+  const feedback = document.getElementById('divulgue-feedback');
+  let mensagem = '';
+
+  function nomeUsuario(entrada) {
+    let nome = entrada.trim();
+    if (/\s/.test(nome)) return '';
+
+    if (/^https?:\/\//i.test(nome) || /^(?:(?:www|m)\.)?instagram\.com\//i.test(nome)) {
+      try {
+        const url = new URL(/^https?:\/\//i.test(nome) ? nome : 'https://' + nome);
+        if (!['instagram.com', 'www.instagram.com', 'm.instagram.com'].includes(url.hostname) || url.username || url.password || url.port) return '';
+        const caminho = url.pathname.match(/^\/([^/]+)\/?$/);
+        if (!caminho) return '';
+        nome = decodeURIComponent(caminho[1]);
+        // Esses caminhos pertencem ao próprio Instagram, não a perfis.
+        if (['p', 'reel', 'reels', 'stories', 'explore', 'accounts', 'direct', 'share', 'tv'].includes(nome.toLowerCase())) return '';
+      } catch (e) {
+        return '';
+      }
+    } else {
+      nome = nome.replace(/^@/, '');
+    }
+
+    nome = nome.toLowerCase();
+    return /^[a-z0-9_](?:[a-z0-9._]{0,28}[a-z0-9_])?$/.test(nome) && !nome.includes('..') ? nome : '';
+  }
+
+  function informar(chave) {
+    mensagem = chave;
+    feedback.textContent = chave ? window.JPR_I18N.t(chave) : '';
+    feedback.classList.toggle('erro', chave === 'perfilInvalido');
+  }
+
+  function limpar() {
+    resultado.hidden = true;
+    link.value = '';
+    perfil.removeAttribute('aria-invalid');
+    informar('');
+  }
+
+  perfil.addEventListener('input', limpar);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    limpar();
+    const nome = nomeUsuario(perfil.value);
+    if (!nome) {
+      perfil.setAttribute('aria-invalid', 'true');
+      informar('perfilInvalido');
+      perfil.focus();
+      return;
+    }
+
+    const url = new URL('https://www.juntospeloreino.com.br/pt-br');
+    url.searchParams.set('utm_source', 'instagram');
+    url.searchParams.set('utm_medium', 'influencer');
+    url.searchParams.set('utm_campaign', nome);
+    link.value = url.href;
+    resultado.hidden = false;
+    informar('linkPronto');
+  });
+
+  copiar.addEventListener('click', async () => {
+    const valor = link.value;
+    if (!valor || resultado.hidden) return;
+    try {
+      await navigator.clipboard.writeText(valor);
+      if (link.value === valor && !resultado.hidden) informar('linkCopiado');
+    } catch (e) {
+      if (link.value !== valor || resultado.hidden) return;
+      link.focus();
+      link.select();
+      informar('copiarManual');
+    }
+  });
+
+  document.addEventListener('idioma', () => informar(mensagem));
+})();
+
 // ---- Pausa as animações contínuas (faixa e pontos do mapa) fora da tela ----
 (function () {
   const alvos = document.querySelectorAll('.anima');

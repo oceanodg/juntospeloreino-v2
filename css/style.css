@@ -381,6 +381,41 @@ html.leve .btn::after{display:none}
 .final-grid .faq-box h2{font-size:30px!important}
 @media (max-width: 720px){.final-grid .parceria h2{font-size:24px!important}.final-grid .faq-box h2{font-size:26px!important}}
 
+/* ===== Divulgação pelo Instagram ===== */
+#divulgue{background:var(--verde-profundo);color:var(--off-white)}
+.divulgue-wrap{max-width:1192px;margin:0 auto;padding:64px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:40px;box-sizing:border-box}
+.divulgue-intro h2{margin:0 0 16px;font-size:clamp(32px,3.8vw,44px);line-height:1.08;text-wrap:balance}
+.divulgue-intro p{margin:0;font-size:18px;line-height:1.6;color:#C9D6D1}
+.divulgue-card{background:#FFFFFF;color:var(--verde-profundo);padding:32px;border-radius:24px;min-width:0}
+#divulgue-form{display:flex;flex-direction:column;gap:10px}
+.divulgue-card label{font-size:15px;font-weight:600}
+.divulgue-linha{display:flex;flex-wrap:wrap;gap:10px}
+.divulgue-card input,.divulgue-card textarea{box-sizing:border-box;min-width:0;width:100%;min-height:48px;padding:12px 14px;border:2px solid #D9D3BE;border-radius:12px;font:inherit;font-size:16px;background:#FFFFFF;color:var(--verde-profundo)}
+.divulgue-card input{flex:1 1 210px}
+.divulgue-card input[aria-invalid="true"]{border-color:#A63829}
+.divulgue-card textarea{background:var(--off-white);line-height:1.5;overflow-wrap:anywhere;resize:vertical}
+.divulgue-card button{min-height:48px;padding:12px 22px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+.divulgue-gerar{flex:0 0 auto;background:var(--amarelo);color:var(--verde-profundo)}
+.divulgue-card :is(input,textarea,button):focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.divulgue-resultado{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.divulgue-resultado[hidden]{display:none}
+.divulgue-copiar{align-self:flex-start;background:var(--verde-profundo);color:var(--off-white)}
+.divulgue-feedback{margin:0;font-size:14px;line-height:1.45;color:#2E6B61}
+.divulgue-feedback:empty{margin-top:-10px}
+.divulgue-feedback.erro{color:#A63829}
+@media (max-width: 900px){.divulgue-wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media (max-width: 720px){
+  .divulgue-wrap{padding:48px 20px}
+  .divulgue-intro p{font-size:17px}
+  .divulgue-card{padding:24px 20px}
+  .divulgue-linha{flex-direction:column}
+  .divulgue-card input{flex:auto}
+  .divulgue-gerar,.divulgue-copiar{width:100%}
+  .divulgue-card textarea{min-height:164px}
+}
+@media (max-width: 400px){.divulgue-card textarea{min-height:192px}}
+@media (max-width: 359px){.divulgue-card textarea{min-height:216px}}
+
 /* =========================================================
    Celular: animações leves e sem efeitos de mouse
    ========================================================= */
