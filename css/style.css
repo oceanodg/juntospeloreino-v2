@@ -284,8 +284,7 @@ html.leve .gv[aria-hidden="true"]{display:none}
 .hero-foto{animation:zoomlento 1.6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes zoomlento{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 /* episódios do Instagram: imagem e texto reagem ao mouse */
-#reels .ep{transition:opacity .8s ease var(--atraso,0s),transform .35s cubic-bezier(.2,.7,.2,1)}
-#reels .ep:hover{transform:translateY(-6px)}
+#reels .ep{transform:none;transition:opacity .8s ease var(--atraso,0s)}
 #reels .ep-play{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 #reels .ep:hover .ep-play{transform:scale(1.15)}
 /* perguntas da Transparência: seta gira e a resposta desliza */
@@ -337,7 +336,7 @@ html.leve .btn::after{display:none}
   .btn::after{display:none}
   #faq details:hover{box-shadow:none}
   /* resposta ao toque: o elemento afunda um pouco enquanto o dedo está nele */
-  .gv:active .gv-img,#reels .ep:active,.btn:active,.lift:active{transform:scale(.97);transition-duration:.1s}
+  .gv:active .gv-img,.btn:active,.lift:active{transform:scale(.97);transition-duration:.1s}
 }
 @media (max-width: 720px){
   /* faixa de vídeos: sem máscara nas bordas (pesa em celular), um pouco mais rápida para cards menores */
@@ -539,3 +538,12 @@ html.suave .faixa-trilho{animation-duration:80s}
 html.suave .galeria-trilho{animation-duration:48s}
 html.suave .hero-video{animation-duration:1s;box-shadow:0 14px 34px rgba(32,58,53,.22)}
 html.suave .topo::after{transition:none}
+
+/* No celular, os retratos deslizam apenas na horizontal. */
+@media (max-width: 720px){
+  .campo-grid{align-items:stretch;overflow-y:hidden}
+  .campo-grid > figure{height:340px;box-sizing:border-box}
+  .campo-grid > figure.reveal,
+  .campo-grid > figure:hover,
+  .campo-grid > figure:active{transform:none;transition:opacity .6s ease}
+}
