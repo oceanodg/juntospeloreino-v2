@@ -15,6 +15,33 @@
   ver();
 })();
 
+// ---- CTAs de mantenedor: realinha a âncora após o carregamento das seções durante a rolagem ----
+(function () {
+  const links = document.querySelectorAll('a[href="#seja-mantenedor"]');
+  const destino = document.getElementById('seja-mantenedor');
+  if (!links.length || !destino) return;
+  let timer;
+
+  function alinhar() {
+    window.removeEventListener('scroll', esperar);
+    if (location.hash !== '#' + destino.id) return;
+    const margem = parseFloat(getComputedStyle(destino).scrollMarginTop);
+    if (Math.abs(destino.getBoundingClientRect().top - margem) > 2) {
+      destino.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+  function esperar() {
+    clearTimeout(timer);
+    timer = setTimeout(alinhar, 180);
+  }
+
+  links.forEach(link => link.addEventListener('click', e => {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    window.addEventListener('scroll', esperar, { passive: true });
+    esperar();
+  }));
+})();
+
 // ---- Mapa "Onde estamos": painel geral, Guiné-Bissau, Nampula ----
 (function () {
   let atual = 'all';

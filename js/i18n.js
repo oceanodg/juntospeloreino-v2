@@ -137,7 +137,6 @@
     ['Pix, boleto ou cartão pelo Asaas', 'Pix, boleto or card via Asaas', 'Pix, boleto o tarjeta por Asaas', 'Pix, boleto ou carte via Asaas'],
     ['Não, estou fora do Brasil', 'No, I live outside Brazil', 'No, vivo fuera de Brasil', 'Non, je vis hors du Brésil'],
     ['Cartão internacional pelo PayPal', 'International card via PayPal', 'Tarjeta internacional por PayPal', 'Carte internationale via PayPal'],
-    ['Este site não recebe dados de cartão nem documento.', 'This site never receives card or ID details.', 'Este sitio no recibe datos de tarjeta ni documento.', 'Ce site ne reçoit aucune donnée de carte ni de document.'],
     ['Fechar', 'Close', 'Cerrar', 'Fermer'],
     // transparência
     ['Posso escolher para onde vai minha doação?', 'Can I choose where my gift goes?', '¿Puedo elegir a dónde va mi donación?', 'Puis-je choisir où va mon don ?'],

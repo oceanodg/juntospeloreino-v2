@@ -91,8 +91,8 @@ to{transform:translateX(-50%)}
 #estimativa.pulou strong{transform:scale(1.12)}
 
 /* ===== Simulador de refeições e convite para ser mantenedor ===== */
-#mantenedor{background:var(--verde-profundo)}
-#seja-mantenedor{background:var(--off-white)}
+#mantenedor{background:var(--off-white)}
+#seja-mantenedor{background:var(--verde-profundo);scroll-margin-top:104px}
 .contribuicao-wrap{max-width:1240px;margin:0 auto;padding:clamp(40px,5.5vh,52px) 24px;box-sizing:border-box}
 .contribuicao-card{background:#FFFFFF;border-radius:24px;padding:clamp(32px,4vw,48px);display:flex;flex-direction:column;gap:20px;box-shadow:0 20px 50px rgba(32,58,53,.10)}
 .contribuicao-card h2{margin:0;font-size:46px;line-height:1.05;text-wrap:balance}
@@ -131,6 +131,7 @@ to{transform:translateX(-50%)}
 .mantenedor-card .seguro{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45;color:#4A5C57}
 .mantenedor-card .seguro svg{flex:none;margin-top:2px}
 @media (max-width: 720px){
+  #seja-mantenedor{scroll-margin-top:84px}
   .contribuicao-wrap{padding:36px 20px}
   .contribuicao-card{padding:24px 20px;gap:18px}
   .contribuicao-grupo .freq{padding:10px 6px!important}
