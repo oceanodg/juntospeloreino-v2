@@ -90,7 +90,7 @@ else if(temDm&&(dm<=4||(hc&&hc<=4)))r.add('suave');})();
 (function(){
   var v=document.getElementById('heroVideo'),b=document.getElementById('heroSom'),t=b.querySelector('span');
   var hv=v.parentNode,pl=document.getElementById('hvPlay'),naTela=true;
-  var PREVIA='video/hero-previa.mp4',COMPLETO='video/hero-pr.mp4',completo=false;
+  var PREVIA='https://media.juntospeloreino.com.br/media/hero-previa.mp4',COMPLETO='https://media.juntospeloreino.com.br/media/hero-pr.mp4',completo=false;
   /* modo leve (economia de dados, movimento reduzido ou aparelho fraco): só a capa, nada baixa sozinho */
   var parar=document.documentElement.classList.contains('leve');
   function tocar(){var p=v.play();if(p&&p.then)p.then(function(){hv.classList.remove('parado','capa');}).catch(function(){if(v.paused)espera();});}
