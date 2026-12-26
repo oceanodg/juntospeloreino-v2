@@ -22,7 +22,7 @@
 <link rel="icon" type="image/webp" href="img/icon.webp">
 <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=22">
 <!-- Consentimento (LGPD): medição e anúncios começam desligados até a pessoa aceitar no aviso -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var jprC=null;try{jprC=localStorage.getItem('jpr-consentimento');}catch(e){}gtag('consent','default',{ad_storage:jprC==='sim'?'granted':'denied',ad_user_data:jprC==='sim'?'granted':'denied',ad_personalization:jprC==='sim'?'granted':'denied',analytics_storage:jprC==='sim'?'granted':'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
 <!-- Google Tag Manager (mesmo contêiner do site atual) -->
@@ -74,10 +74,9 @@ else if(temDm&&(dm<=4||(hc&&hc<=4)))r.add('suave');})();
 <a class="btn" href="#video" style="text-decoration: none; border: 2px solid #203A35; color: #203A35; padding: 17px 32px; border-radius: 999px; font-weight: 700; font-size: 18px">Saiba mais sobre o projeto ↓</a>
 </div>
 </div>
-<div class="hero-video">
-<video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="video/hero-pr-poster.webp" aria-label="Vídeo do Pr. apresentando o projeto Juntos pelo Reino, com legendas">
-<source src="video/hero-pr.mp4" type="video/mp4">
-<source src="video/hero-pr.webm" type="video/webm">
+<div class="hero-video previa">
+<!-- Prévia curta e sem som; o vídeo completo (hero-pr.mp4) só baixa quando a pessoa toca para ouvir -->
+<video id="heroVideo" muted loop playsinline preload="none" poster="video/hero-pr-poster.webp" aria-label="Vídeo do Pr. apresentando o projeto Juntos pelo Reino, com legendas">
 </video>
 <button class="hv-play" id="hvPlay" type="button" aria-label="Assistir ao vídeo"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
 <div class="hv-barra">
@@ -91,12 +90,15 @@ else if(temDm&&(dm<=4||(hc&&hc<=4)))r.add('suave');})();
 (function(){
   var v=document.getElementById('heroVideo'),b=document.getElementById('heroSom'),t=b.querySelector('span');
   var hv=v.parentNode,pl=document.getElementById('hvPlay'),naTela=true;
+  var PREVIA='video/hero-previa.mp4',COMPLETO='video/hero-pr.mp4',completo=false;
+  /* modo leve (economia de dados, movimento reduzido ou aparelho fraco): só a capa, nada baixa sozinho */
+  var parar=document.documentElement.classList.contains('leve');
   function tocar(){var p=v.play();if(p&&p.then)p.then(function(){hv.classList.remove('parado','capa');}).catch(function(){if(v.paused)espera();});}
   /* parado no começo mostra a capa (o primeiro quadro do vídeo é preto, por causa do fade) */
-  function espera(){hv.classList.toggle('parado',naTela);hv.classList.toggle('capa',v.currentTime<1);}
+  function espera(){hv.classList.toggle('parado',naTela);hv.classList.toggle('capa',!completo||v.currentTime<1);}
   v.addEventListener('playing',function(){hv.classList.remove('parado','capa');});
-  pl.addEventListener('click',tocar);
-  v.addEventListener('click',function(){if(v.paused)tocar();});
+  pl.addEventListener('click',function(){if(completo)tocar();else abrirCompleto();});
+  v.addEventListener('click',function(){if(completo&&v.paused)tocar();});
   var tr=document.getElementById('hvTrilho'),pg=document.getElementById('hvProg'),at=document.getElementById('hvAtual'),tot=document.getElementById('hvTotal');
   function mmss(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
   function dur(){return isFinite(v.duration)&&v.duration>0?v.duration:72;}
@@ -111,11 +113,29 @@ else if(temDm&&(dm<=4||(hc&&hc<=4)))r.add('suave');})();
   v.addEventListener('seeked',pinta);
   /* som: liga e desliga sem voltar o vídeo (textos iguais aos do js/i18n.js) */
   var SOM={pt:['Toque para ouvir o Pr.','Silenciar'],en:['Tap to hear the pastor','Mute'],es:['Toca para oír al pastor','Silenciar'],fr:['Écouter le pasteur','Couper le son']};
-  b.addEventListener('click',function(){
-    v.muted=!v.muted;
-    if(!v.muted){v.volume=1;tocar();}
+  function rotulo(){
     t.textContent=(SOM[window.JPR_I18N&&JPR_I18N.atual]||SOM.pt)[v.muted?0:1];
     b.setAttribute('aria-pressed',v.muted?'false':'true');
+  }
+  function abrirCompleto(){
+    completo=true;hv.classList.remove('previa','parado','capa');
+    v.loop=false;v.src=COMPLETO;v.muted=false;v.volume=1;ultS=-1;
+    rotulo();tocar();
+  }
+  /* fim do vídeo completo (ou falha ao baixar): volta para a prévia sem som */
+  function abrirPrevia(){
+    completo=false;hv.classList.add('previa');
+    v.muted=true;v.loop=true;rotulo();
+    if(parar){v.removeAttribute('src');v.load();espera();}
+    else{v.src=PREVIA;if(naTela)tocar();}
+  }
+  v.addEventListener('ended',function(){if(completo)abrirPrevia();});
+  v.addEventListener('error',function(){if(completo)abrirPrevia();else espera();});
+  b.addEventListener('click',function(){
+    if(!completo){abrirCompleto();return;}
+    v.muted=!v.muted;
+    if(!v.muted){v.volume=1;tocar();}
+    rotulo();
   });
   /* avançar ou voltar tocando na linha */
   function ir(x){var r=tr.getBoundingClientRect();v.currentTime=Math.min(Math.max((x-r.left)/r.width,0),0.999)*dur();pinta();}
@@ -124,8 +144,7 @@ else if(temDm&&(dm<=4||(hc&&hc<=4)))r.add('suave');})();
     if(e.key==='ArrowRight'){v.currentTime=Math.min(v.currentTime+5,dur()-0.1);e.preventDefault();}
     if(e.key==='ArrowLeft'){v.currentTime=Math.max(v.currentTime-5,0);e.preventDefault();}
   });
-  var parar=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(parar){v.removeAttribute('autoplay');v.pause();espera();}else{tocar();}
+  abrirPrevia();
   /* vigia: se parar sozinho com dados no buffer, pede para continuar (sem pular no tempo) */
   var ult=-1,preso=0;
   setInterval(function(){

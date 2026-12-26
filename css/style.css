@@ -606,6 +606,8 @@ body.com-aviso .cta-fixo{display:none!important}
 .hv-linha{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .hv-tempo{font:700 14px/1 'DM Sans',system-ui,sans-serif;color:#F7F4EA;font-variant-numeric:tabular-nums;background:rgba(32,58,53,.72);padding:9px 12px;border-radius:999px;white-space:nowrap}
 .hv-som{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;cursor:pointer;background:var(--amarelo,#E9A944);color:#203A35;padding:0 18px;border-radius:999px;font:700 15px 'DM Sans',system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap;transition:transform .2s ease}
+.hv-som{margin-left:auto}
+.hero-video.previa .hv-trilho,.hero-video.previa .hv-tempo{display:none}
 .hv-som:hover{transform:translateY(-1px)}
 .hv-som:focus-visible{outline:3px solid #F7F4EA;outline-offset:2px}
 @media (max-width:720px){.hero-video{flex:1 1 100%;max-width:100%;border-radius:24px}.hv-som{font-size:14px;padding:0 14px}}
