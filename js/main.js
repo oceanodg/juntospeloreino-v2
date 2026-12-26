@@ -285,7 +285,7 @@
       return;
     }
 
-    const url = new URL('https://www.juntospeloreino.com.br/pt-br');
+    const url = new URL('https://www.juntospeloreino.com.br/');
     url.searchParams.set('utm_source', 'instagram');
     url.searchParams.set('utm_medium', 'influencer');
     url.searchParams.set('utm_campaign', nome);

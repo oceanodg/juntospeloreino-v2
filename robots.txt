@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.juntospeloreino.com.br/sitemap.xml
