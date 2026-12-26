@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada — Juntos pelo Reino</title>
+<meta name="robots" content="noindex">
+<!-- Caminhos começam com / porque esta página aparece em qualquer endereço errado, inclusive dentro de pastas -->
+<link rel="icon" type="image/webp" href="/img/icon.webp">
+<link rel="stylesheet" href="/css/style.css?v=22">
+<style>
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#F7F4EA;color:#203A35;font-family:'DM Sans',system-ui,sans-serif}
+.ne-topo{background:#203A35;padding:18px 24px}
+.ne-topo a{display:block;width:max-content;margin:0 auto}
+.ne-topo img{height:56px;width:auto;display:block}
+.ne{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;max-width:640px;margin:0 auto;padding:56px 24px;text-align:center;box-sizing:border-box}
+.ne h1{margin:0;font-family:var(--titulo);font-size:clamp(36px,8vw,56px);line-height:1.05;font-weight:700}
+.ne p{margin:0;font-size:18px;line-height:1.6;color:#4A5C57}
+.ne-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}
+.ne-acoes a{text-decoration:none;color:#203A35;border:2px solid #203A35;padding:16px 28px;border-radius:999px;font-weight:700;font-size:17px}
+.ne-acoes a.principal{background:var(--amarelo);border-color:var(--amarelo)}
+.ne-acoes a:focus-visible,.ne-topo a:focus-visible{outline:3px solid #2E6B61;outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="ne-topo"><a href="/"><img src="/img/logo-branca.webp" width="240" height="115" alt="Juntos pelo Reino"></a></header>
+<div class="faixa-africa" aria-hidden="true"></div>
+<main class="ne">
+<h1 id="ne-titulo">Página não encontrada</h1>
+<p id="ne-texto">O endereço pode estar errado ou a página mudou de lugar. Mas você ainda pode conhecer o projeto e fazer parte dele.</p>
+<div class="ne-acoes">
+<a class="principal" id="ne-inicio" href="/">Ir para o início</a>
+<a id="ne-apoiar" href="/#seja-mantenedor">Quero ser mantenedor</a>
+</div>
+</main>
+<script>
+/* Mesmo idioma do site: escolha salva ou idioma do navegador */
+(function(){
+  var T={
+    en:['Page not found','The address may be wrong or the page has moved. But you can still get to know the project and be part of it.','Go to the home page','I want to give'],
+    es:['Página no encontrada','La dirección puede estar mal o la página cambió de lugar. Pero aún puedes conocer el proyecto y ser parte de él.','Ir al inicio','Quiero donar'],
+    fr:['Page introuvable','L’adresse est peut-être erronée ou la page a été déplacée. Mais vous pouvez toujours découvrir le projet et y prendre part.','Aller à l’accueil','Je veux donner']
+  },l=null;
+  try{l=localStorage.getItem('jpr-idioma');}catch(e){}
+  l=l||(navigator.language||'pt').slice(0,2).toLowerCase();
+  if(!T[l])return;
+  document.documentElement.lang=l;
+  document.title=T[l][0]+' — Juntos pelo Reino';
+  ['ne-titulo','ne-texto','ne-inicio','ne-apoiar'].forEach(function(id,i){document.getElementById(id).textContent=T[l][i];});
+})();
+</script>
+</body>
+</html>

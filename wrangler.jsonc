@@ -1,0 +1,13 @@
+{
+  // Publicação do site na Cloudflare (Workers Builds).
+  // Igual à configuração que a Cloudflare gerava sozinha, mais a página 404.
+  "name": "juntospeloreino-v2",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}

@@ -40,6 +40,13 @@
     window.addEventListener('scroll', esperar, { passive: true });
     esperar();
   }));
+  // chegada por link direto (ex.: botão da página 404)
+  if (location.hash === '#' + destino.id) {
+    window.addEventListener('load', () => {
+      window.addEventListener('scroll', esperar, { passive: true });
+      esperar();
+    });
+  }
 })();
 
 // ---- Mapa "Onde estamos": painel geral, Guiné-Bissau, Nampula ----
